@@ -1,5 +1,12 @@
 # STATUS
 
+## 2026-11-29: researcher-facing release work (review of 969fe88)
+- **Claims corrected.** Site: the paired example now says the estimated decrease (6.8 mmHg) is the same in both analyses and only the uncertainty (SE 1.2 vs 3.0) and therefore the p-value change; both tests are labelled one-sided (decrease). README: the tagline no longer says the audit trail shows it "did not fish for significance"; it records this run's protocol, method and result for replay. (`SPEC.md` §1 still carries the original positioning line; maintainer decision.)
+- **README first screen** leads with the researcher question, links to the demo, the local replay and the new recipe, and states that the planner is rule-based and the registry awaits statistician review. The release inventory moved to "Project status".
+- **"Try your own question"** recipe: `examples/learners_paired.csv` (24 synthetic learners, before/after) + study files. Measured: paired t, +4.08 points, p = 0.00253; ignoring pairing (Welch, one-sided) p = 0.127; CSV without the ID column -> `clarify: missing_pair_id`; mapping removed but column present -> ID detected, still paired; bundle replays the same p. Tests: `tests/unit/test_examples_learners.py`.
+- **Model comparison made reproducible:** `docs/FRONTIER_EVAL_PROTOCOL.md`, frozen 60-case set `benchmark/frontier_v1/` (20 paired, 20 independent, 20 underspecified, from the locked test split), keys kept out of git with a SHA-256 commitment (`1f8a354f…`; keys file must be retained by the maintainer), outcome categories in `evaluation/outcomes.py`. B0 consistency check: 60/60 (circular). **No model run: NOT RUN.**
+- Issue form `.github/ISSUE_TEMPLATE/study_case.yml` for study cases.
+
 ## 2026-11-28/29: SFT (arm S0) set up; not yet run to completion
 - `training/train_gpu.py` SFT: chat-format records (same template as evaluation), fp32 weights + fp16 autocast for T4, max_seq 2048 (prompt v3 is ~1.3-1.6k tokens), checkpoints every 25 steps with resume, `train_log.json`; defaults to one visible GPU. Test: `tests/unit/test_prompt_v3.py::test_sft_records_are_conversational_and_train_only`.
 - `notebooks/04_sft_colab.ipynb`: pilot train split (839 gold plans) -> LoRA SFT -> vLLM serves base + adapter -> B1 harness on the same dev split (sha256 b0c172ce...). Runs on Colab (Google Drive) or Kaggle (/kaggle/working).

@@ -1,18 +1,18 @@
 # NanoStat-CTV
 
-**A local statistical co-pilot that tells you which tests are defensible for your design, runs them deterministically, and leaves an audit trail showing it did not fish for significance.**
+**You measured the same people twice. Would your AI assistant choose a test that accounts for that?**
 
-NanoStat-CTV turns a research question + a CSV into a **typed analysis plan** (JSON), checks the plan against your design and data, runs it with a whitelisted CPU executor, and returns a result, a clarification request, or a justified abstention — plus a reproducible audit bundle.
+**[Try the browser demo](https://anandharajan.github.io/nanostat-ctv/)** · **[Replay the example locally](#replay-the-example)** · **[Try your own question](#try-your-own-question)**
 
-> **Status — v0.4.1 (CPU release).** Executor, two-gate verifier with a locked analysis protocol, rule-based planner, CLI, local API, audit bundle, synthetic benchmark factory, the CTV reward/constraint library, a clean-room P-Bench scorer and pinned P-Bench harness (coverage ceiling 97.9%), nine model-based tools (OLS/robust/cluster, Wald/F, logistic, probit, 2SLS, log-rank, Cox, mixed, Tobit), a local-LLM planner via [Magnitude](docs/LOCAL_LLM_VALIDATION.md), and a measured CPU ablation of the training signal are implemented and tested. **The 1.5B LLM planner has not been trained** (SFT and GRPO: NOT RUN). The untrained baseline (B1) is measured on the dev split: 0/92 runnable plans with prompt v2, 1/88 valid methods with prompt v3 ([docs/LLM_B1_BASELINE.md](docs/LLM_B1_BASELINE.md)). Today the planner is a deterministic rule system. See [STATUS.md](STATUS.md), [docs/AUDIT.md](docs/AUDIT.md) and [docs/limitations.md](docs/limitations.md).
+NanoStat-CTV turns a research question and a CSV into a typed analysis plan, checks the plan against your study design, runs it with deterministic statistical code, and records the protocol, method and result for this run so a colleague can inspect and replay it.
 
-## Learn how it works: nanostat (no install needed)
+> Today the working planner is **rule-based**, and the method registry (which tests count as defensible for which designs) is **awaiting review by a statistician**. Treat results as a second opinion with an audit trail, not as a final analysis.
 
-**[Try the in-browser demo and 9 lessons →](https://anandharajan.github.io/nanostat-ctv/)**, including **[watch an agent learn to cheat its reward](https://anandharajan.github.io/nanostat-ctv/#cheat)**.
+<a name="quickstart-2-minutes-cpu-only"></a>
 
-A nanoGPT-style teaching track: one file ([`edu/nanostat.py`](edu/nanostat.py)) with hypothesis tests written from scratch, answer keys, typed plans, two verifiable rewards, a 104k-parameter GPT, SFT, GRPO and a compute-matched experiment. It includes a lesson that reproduces reward hacking on purpose. Run it in [Colab](https://colab.research.google.com/github/Anandharajan/nanostat-ctv/blob/main/edu/nanostat_colab.ipynb) or locally with `pip install numpy scipy torch`. See [edu/README.md](edu/README.md).
+## Replay the example
 
-## Quickstart (≈2 minutes, CPU only)
+About 2 minutes, CPU only. 60 systolic blood-pressure readings from 30 patients, measured at baseline and at week 8.
 
 ```bash
 pip install git+https://github.com/Anandharajan/nanostat-ctv
@@ -88,6 +88,85 @@ Optional: `design` (`independent_two_group`, `paired`, `correlation`, `k_group`,
 **Two-gate verification:** the plan and its preprocessing are checked against the protocol, preprocessing runs, and the *analysed* rows are re-profiled and re-verified (design, pairing, estimand, method status) before the test runs; their hash is recorded. An invalid method never gets a confirmatory decision (`nanostat analyze --diagnostic` returns the p-value without a decision).
 
 If a needed fact is missing — e.g. the description says the same people were measured twice but there is no ID column — NanoStat **asks** (`action: clarify, reason: missing_pair_id`) instead of guessing.
+
+## Try your own question
+
+The same idea in a second domain. Copy the pattern for your own data: a CSV in long format (one row per measurement) and a study file that says which column is which.
+
+**1. The data:** [`examples/learners_paired.csv`](examples/learners_paired.csv) is synthetic: 24 learners, each tested **before** and **after** a training course.
+
+```text
+learner_id,occasion,score
+L01,before,59.4
+L02,before,67.0
+...
+L01,after,60.3
+```
+
+**2. The study file:** [`examples/learners_paired_study.json`](examples/learners_paired_study.json) maps columns to roles. `pair_id` is what tells NanoStat that the two scores of a learner belong together.
+
+```json
+{
+  "roles": {"y": "score", "group": "occasion", "pair_id": "learner_id"},
+  "group_order": ["before", "after"],
+  "description": "The same learners took a skills test before and after a training course."
+}
+```
+
+**3. Run it:**
+
+```bash
+nanostat analyze -q "Did the same learners score higher after training?" \
+  --csv examples/learners_paired.csv --study examples/learners_paired_study.json --rules-only
+```
+
+```text
+action      : execute
+method      : paired_t  [admissible]
+design      : paired  (paired/continuous/none)
+alternative : greater
+p-value     : 0.00253446   (alpha = 0.05) -> reject
+effect      : 4.07917  (mean paired difference (comparison - reference))
+n           : 24
+admissible methods on your data (sensitivity range):
+  - paired_t               p = 0.00253446
+  - permutation_test       p = 0.0026
+  - wilcoxon_signed_rank   p = 0.00788038
+```
+
+**Why paired?** Each learner contributes two scores, and learners differ from each other far more than they change. Pairing compares every learner with themselves. On these data, ignoring the pairing (a one-sided Welch t-test) keeps the same estimated gain of 4.1 points but raises its standard error from 1.3 to 3.5, and p from 0.0025 to 0.13: the gain is no longer distinguishable from chance.
+
+**4. Remove the ID and see what happens.** If the CSV has no learner ID column (only `occasion` and `score`), the question still says *the same learners*, so NanoStat asks instead of guessing:
+
+```text
+action      : clarify
+reason      : missing_pair_id
+```
+
+(If you only drop `pair_id` from the study file but the CSV still has `learner_id`, NanoStat detects the ID column from the data and still pairs the analysis.)
+
+**5. Hand it to a colleague.** Every run prints a run id. Export the bundle; it replays with only numpy, pandas and scipy:
+
+```bash
+nanostat bundle --run <run id> --out bundle.zip
+unzip bundle.zip -d b && cd b && python analysis.py     # {"method": "paired_t", "p_value": 0.00253...}
+```
+
+The bundle contains the data, the locked protocol, the plan's checks and the result. It records this run; it cannot show how many other questions or datasets were tried before it.
+
+Have a study design where an AI should have asked a question first? [Submit a case](https://github.com/Anandharajan/nanostat-ctv/issues/new?template=study_case.yml): a research question, a small synthetic table and the design detail that matters.
+
+## Learn how it works: nanostat (no install needed)
+
+**[Try the in-browser demo and 9 lessons →](https://anandharajan.github.io/nanostat-ctv/)**, including **[watch an agent learn to cheat its reward](https://anandharajan.github.io/nanostat-ctv/#cheat)**.
+
+A nanoGPT-style teaching track: one file ([`edu/nanostat.py`](edu/nanostat.py)) with hypothesis tests written from scratch, answer keys, typed plans, two verifiable rewards, a 104k-parameter GPT, SFT, GRPO and a compute-matched experiment. It includes a lesson that reproduces reward hacking on purpose. Run it in [Colab](https://colab.research.google.com/github/Anandharajan/nanostat-ctv/blob/main/edu/nanostat_colab.ipynb) or locally with `pip install numpy scipy torch`. See [edu/README.md](edu/README.md).
+
+## Project status
+
+Comparing larger models on analysis choice: the protocol and a frozen 60-case set are ready, no model has been run ([docs/FRONTIER_EVAL_PROTOCOL.md](docs/FRONTIER_EVAL_PROTOCOL.md)).
+
+> **Status — v0.4.1 (CPU release).** Executor, two-gate verifier with a locked analysis protocol, rule-based planner, CLI, local API, audit bundle, synthetic benchmark factory, the CTV reward/constraint library, a clean-room P-Bench scorer and pinned P-Bench harness (coverage ceiling 97.9%), nine model-based tools (OLS/robust/cluster, Wald/F, logistic, probit, 2SLS, log-rank, Cox, mixed, Tobit), a local-LLM planner via [Magnitude](docs/LOCAL_LLM_VALIDATION.md), and a measured CPU ablation of the training signal are implemented and tested. **The 1.5B LLM planner has not been trained** (SFT and GRPO: NOT RUN). The untrained baseline (B1) is measured on the dev split: 0/92 runnable plans with prompt v2, 1/88 valid methods with prompt v3 ([docs/LLM_B1_BASELINE.md](docs/LLM_B1_BASELINE.md)). Today the planner is a deterministic rule system. See [STATUS.md](STATUS.md), [docs/AUDIT.md](docs/AUDIT.md) and [docs/limitations.md](docs/limitations.md).
 
 ## What it supports (v0.2)
 

@@ -1,0 +1,50 @@
+name: Study case (a design detail an AI should ask about)
+description: Share a research question and a small synthetic table where choosing the test depends on a design detail.
+title: "[case] "
+labels: ["study-case"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Please use **synthetic or fully anonymised** data only: no real participants, no identifiers, nothing confidential.
+        A good case is small (a few columns, 10 to 60 rows) and has one design detail that decides which test is defensible.
+  - type: textarea
+    id: question
+    attributes:
+      label: Research question
+      description: As you would ask it, for example "Did the same learners score higher after training?"
+    validations:
+      required: true
+  - type: textarea
+    id: table
+    attributes:
+      label: Synthetic table (CSV)
+      description: Paste a small CSV in long format, one row per measurement.
+      render: csv
+    validations:
+      required: true
+  - type: textarea
+    id: roles
+    attributes:
+      label: Column roles (optional)
+      description: Which column is the outcome, the group or time point, the subject ID? A NanoStat study file is welcome.
+      render: json
+  - type: textarea
+    id: detail
+    attributes:
+      label: The design detail that matters
+      description: What must an analyst know before choosing a test? For example, "scores are repeated measurements of the same learners", "classes, not students, were randomised".
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What a careful analyst would do
+      description: The test you would choose, or the question you would ask first, and why.
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Data
+      options:
+        - label: The table is synthetic or fully anonymised and may be published under the repository's Apache-2.0 licence.
+          required: true

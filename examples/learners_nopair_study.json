@@ -1,0 +1,11 @@
+{
+  "roles": {
+    "y": "score",
+    "group": "occasion"
+  },
+  "group_order": [
+    "before",
+    "after"
+  ],
+  "description": "Skills test scores before and after a training course."
+}

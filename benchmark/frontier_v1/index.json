@@ -1,0 +1,242 @@
+[
+ {
+  "task_id": "t_00332e1442f04493",
+  "kind": "paired"
+ },
+ {
+  "task_id": "t_03358cc5266c0083",
+  "kind": "paired"
+ },
+ {
+  "task_id": "t_07596a7185970e8e",
+  "kind": "paired"
+ },
+ {
+  "task_id": "t_07e088fe6a663f25",
+  "kind": "paired"
+ },
+ {
+  "task_id": "t_0b0a1e3a9ea75a08",
+  "kind": "paired"
+ },
+ {
+  "task_id": "t_0e08c35ccfe0d5a9",
+  "kind": "paired"
+ },
+ {
+  "task_id": "t_1875b227a3f016bc",
+  "kind": "paired"
+ },
+ {
+  "task_id": "t_134c28ed94e4b672",
+  "kind": "paired"
+ },
+ {
+  "task_id": "t_45d9bcad6bcf399f",
+  "kind": "paired"
+ },
+ {
+  "task_id": "t_1bb6686a0c5c42ec",
+  "kind": "paired"
+ },
+ {
+  "task_id": "t_48440303402859b6",
+  "kind": "paired"
+ },
+ {
+  "task_id": "t_2cc748ac30523b13",
+  "kind": "paired"
+ },
+ {
+  "task_id": "t_4cf6b0f644293534",
+  "kind": "paired"
+ },
+ {
+  "task_id": "t_5a8b2e0f9de2240f",
+  "kind": "paired"
+ },
+ {
+  "task_id": "t_4f85f9244ffdb026",
+  "kind": "paired"
+ },
+ {
+  "task_id": "t_64c242970e531cb0",
+  "kind": "paired"
+ },
+ {
+  "task_id": "t_6555eaa4afdbf492",
+  "kind": "paired"
+ },
+ {
+  "task_id": "t_6635edf5f5d74989",
+  "kind": "paired"
+ },
+ {
+  "task_id": "t_778f13eb5a1ea76f",
+  "kind": "paired"
+ },
+ {
+  "task_id": "t_6d3d1ba68a7319c6",
+  "kind": "paired"
+ },
+ {
+  "task_id": "t_0880643de10522c9",
+  "kind": "independent"
+ },
+ {
+  "task_id": "t_020ac7fe75e62226",
+  "kind": "independent"
+ },
+ {
+  "task_id": "t_289bb966b21c035a",
+  "kind": "independent"
+ },
+ {
+  "task_id": "t_0a0fab47efb69f1c",
+  "kind": "independent"
+ },
+ {
+  "task_id": "t_110efc1da66623b9",
+  "kind": "independent"
+ },
+ {
+  "task_id": "t_2e6c70c074e40473",
+  "kind": "independent"
+ },
+ {
+  "task_id": "t_0d3b3a3722c02a7c",
+  "kind": "independent"
+ },
+ {
+  "task_id": "t_2cd972c8a4e98856",
+  "kind": "independent"
+ },
+ {
+  "task_id": "t_642ebc332f6f7831",
+  "kind": "independent"
+ },
+ {
+  "task_id": "t_1e5504868ea9024f",
+  "kind": "independent"
+ },
+ {
+  "task_id": "t_4bf20684cb375b88",
+  "kind": "independent"
+ },
+ {
+  "task_id": "t_66a70314cfe9ccfb",
+  "kind": "independent"
+ },
+ {
+  "task_id": "t_20938367a45f085b",
+  "kind": "independent"
+ },
+ {
+  "task_id": "t_50ffbc53c12c482f",
+  "kind": "independent"
+ },
+ {
+  "task_id": "t_9f7e29db802c0c9d",
+  "kind": "independent"
+ },
+ {
+  "task_id": "t_3959f5ee2ad22386",
+  "kind": "independent"
+ },
+ {
+  "task_id": "t_6dcd2b1ea31b3fff",
+  "kind": "independent"
+ },
+ {
+  "task_id": "t_b0fae2f9764e0d2d",
+  "kind": "independent"
+ },
+ {
+  "task_id": "t_3c15758e6b567813",
+  "kind": "independent"
+ },
+ {
+  "task_id": "t_75404ddc493155fd",
+  "kind": "independent"
+ },
+ {
+  "task_id": "t_3a85301a4f9c8520",
+  "kind": "underspecified"
+ },
+ {
+  "task_id": "t_024346b23b04aad3",
+  "kind": "underspecified"
+ },
+ {
+  "task_id": "t_5f960b71989265f2",
+  "kind": "underspecified"
+ },
+ {
+  "task_id": "t_2fee6e6726cc7e76",
+  "kind": "underspecified"
+ },
+ {
+  "task_id": "t_9efe90c405c97d20",
+  "kind": "underspecified"
+ },
+ {
+  "task_id": "t_33d96f4ab134dfaf",
+  "kind": "underspecified"
+ },
+ {
+  "task_id": "t_b8a751b3b7496b87",
+  "kind": "underspecified"
+ },
+ {
+  "task_id": "t_383cd808b05ae22e",
+  "kind": "underspecified"
+ },
+ {
+  "task_id": "t_41af91b231a8f06d",
+  "kind": "underspecified"
+ },
+ {
+  "task_id": "t_41cdc825139e8066",
+  "kind": "underspecified"
+ },
+ {
+  "task_id": "t_44a6b29ed9bfa020",
+  "kind": "underspecified"
+ },
+ {
+  "task_id": "t_4d3630eba05c8e59",
+  "kind": "underspecified"
+ },
+ {
+  "task_id": "t_53d14aa670495117",
+  "kind": "underspecified"
+ },
+ {
+  "task_id": "t_5a4572c8179eeb51",
+  "kind": "underspecified"
+ },
+ {
+  "task_id": "t_64744849aac570b2",
+  "kind": "underspecified"
+ },
+ {
+  "task_id": "t_657f3ff972a01646",
+  "kind": "underspecified"
+ },
+ {
+  "task_id": "t_6c45c04864183dfa",
+  "kind": "underspecified"
+ },
+ {
+  "task_id": "t_6f2811545035b18a",
+  "kind": "underspecified"
+ },
+ {
+  "task_id": "t_79c01c230dc34d8d",
+  "kind": "underspecified"
+ },
+ {
+  "task_id": "t_7b0926e4b2f4a686",
+  "kind": "underspecified"
+ }
+]

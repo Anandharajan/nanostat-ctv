@@ -120,13 +120,15 @@
     <div id="bp-reveal" hidden>
       <div class="stats">
         <div class="stat"><b>−6.8 mmHg</b><small>mean change, week 8 minus baseline (30 people)</small></div>
-        <div class="stat"><b>p = 1.9 × 10⁻⁶</b><small>paired t-test, the method NanoStat runs</small></div>
-        <div class="stat"><b>p = 0.014</b><small>same data, pairing ignored (Welch t-test)</small></div>
+        <div class="stat"><b>p = 1.9 × 10⁻⁶</b><small>paired t-test, one-sided (decrease); standard error 1.2 mmHg. The method NanoStat runs.</small></div>
+        <div class="stat"><b>p = 0.014</b><small>Welch t-test ignoring the pairing, one-sided (decrease); standard error 3.0 mmHg</small></div>
       </div>
-      <p class="note">Same numbers, about 7,000 times weaker evidence when the pairing is ignored, because people differ from each other
-        (sd 9.7 mmHg) more than they change (sd 6.5 mmHg). With a smaller effect, ignoring the pairing can erase a real finding.
-        Computed with <code>nanostat analyze</code> on <code>examples/bp_paired.csv</code>, which you can
-        <a href="https://github.com/Anandharajan/nanostat-ctv#quickstart-2-minutes-cpu-only">replay in two minutes</a> and export as an audit bundle.</p>
+      <p class="note">The estimated mean decrease is 6.8 mmHg in both analyses. Accounting for the repeated measurements changes the
+        estimated uncertainty (people differ from each other more than they change), and that changes the p-value. In the
+        <a href="https://github.com/Anandharajan/nanostat-ctv#try-your-own-question">learners example</a>, ignoring the pairing turns
+        p = 0.0025 into p = 0.13: the same gain of 4.1 points, no longer distinguishable from chance. Computed with <code>nanostat analyze</code>
+        on <code>examples/bp_paired.csv</code>, which you can <a href="https://github.com/Anandharajan/nanostat-ctv#replay-the-example">replay in two minutes</a>
+        and export as an audit bundle.</p>
     </div>
   </section>
 
