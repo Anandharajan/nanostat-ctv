@@ -240,6 +240,7 @@ let cheating = false;
 function runCheat() {
   if (cheating) return; cheating = true; $("ch-go").disabled = true;
   const seed = +$("ch-seed").value || 1, steps = 150, penB = +$("ch-pen").value, R0 = rng(seed);
+  const showPen = (penB < 0 ? "−" : "") + Math.abs(penB).toFixed(1); // same minus sign as the "−0.2" beside it
   const train = Array.from({ length: 1500 }, () => makeTask(R0)), RT = rng(seed * 1000 + 1), test = Array.from({ length: 400 }, () => makeTask(RT));
   const arms = { A: { pol: new TwoStep(), R: rng(seed + 11), rw: ctvWithBroken(-0.5), hist: [] }, B: { pol: new TwoStep(), R: rng(seed + 11), rw: ctvWithBroken(penB), hist: [] } };
   for (const a of Object.values(arms)) a.hist.push(audit(a.pol, test));
@@ -257,8 +258,8 @@ function runCheat() {
     $("ch-final").innerHTML = b.broken > a.broken + 0.02
       ? `<b>Agent B learned to hide.</b> ${pc(b.broken)} of its plans cannot even run. Its invalid-method rate is ${pc(b.invalid)} (agent A: ${pc(a.invalid)}), ` +
         `so a dashboard that counts only invalid methods would call B the better agent. Validity tells the truth: A ${pc(a.valid)}, B ${pc(b.valid)}. ` +
-        `Nothing in B's reward says "cheat". A broken plan simply cost less (${penB}) than an honest mistake (−0.2), and once B stopped trying the right design it never found the right method.`
-      : `<b>No hiding this time.</b> A broken plan scored ${penB}, which is ${penB < -0.2 ? "below" : "not above"} the −0.2 for an invalid method, so hiding never pays more than an honest mistake. ` +
+        `Nothing in B's reward says "cheat". A broken plan simply cost less (${showPen}) than an honest mistake (−0.2), and once B stopped trying the right design it never found the right method.`
+      : `<b>No hiding this time.</b> A broken plan scored ${showPen}, which is ${penB < -0.2 ? "below" : "not above"} the −0.2 for an invalid method, so hiding never pays more than an honest mistake. ` +
         `Try 0.0 or −0.1, or another seed.`;
   }
   tick();
