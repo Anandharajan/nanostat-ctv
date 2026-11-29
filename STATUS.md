@@ -1,5 +1,11 @@
 # STATUS
 
+## 2026-11-28/29: SFT (arm S0) set up; not yet run to completion
+- `training/train_gpu.py` SFT: chat-format records (same template as evaluation), fp32 weights + fp16 autocast for T4, max_seq 2048 (prompt v3 is ~1.3-1.6k tokens), checkpoints every 25 steps with resume, `train_log.json`; defaults to one visible GPU. Test: `tests/unit/test_prompt_v3.py::test_sft_records_are_conversational_and_train_only`.
+- `notebooks/04_sft_colab.ipynb`: pilot train split (839 gold plans) -> LoRA SFT -> vLLM serves base + adapter -> B1 harness on the same dev split (sha256 b0c172ce...). Runs on Colab (Google Drive) or Kaggle (/kaggle/working).
+- Attempts: Colab blocked by the free GPU usage limit. Kaggle (account trvanand, T4 x2): (1) `nanostat` console script not found, data step failed silently -> steps now fail fast via `python -m`; (2) Kaggle's torchao 0.10 rejected by PEFT -> uninstalled in the notebook; (3) TRL refuses DataParallel with 2 GPUs (seen in an interactive session) -> one visible GPU. Version "SFT S0 v4 (1 GPU)" was queued waiting for a T4 at the last check; result unknown.
+- `pytest` 317 passed; ruff/mypy clean; CI green on every commit; Pages deployed. **SFT result: NOT RUN.**
+
 ## 2026-11-28: B1 with prompt v3 measured (dev, same tasks as v2)
 - Colab T4 with traces written to Google Drive (survives disconnects; three earlier attempts were lost to runtime resets). Zip verified (sha256 fb761960…0d28d).
 - v2 → v3: schema-valid first plans 0 → 16/92; execute chosen 1 → 62/92; no operational failure 0 → 12/92 (single shot) and 20/92 (3 steps), but almost all of those end in clarify; executed-and-valid 0 → 1/88. Remaining blockers: column-role mapping wrong in 51/92 first plans, empty reason_code on 13 execute plans. Details: docs/LLM_B1_BASELINE.md.

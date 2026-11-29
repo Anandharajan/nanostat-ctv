@@ -4,7 +4,7 @@
 
 NanoStat-CTV turns a research question + a CSV into a **typed analysis plan** (JSON), checks the plan against your design and data, runs it with a whitelisted CPU executor, and returns a result, a clarification request, or a justified abstention — plus a reproducible audit bundle.
 
-> **Status — v0.4.1 (CPU release).** Executor, two-gate verifier with a locked analysis protocol, rule-based planner, CLI, local API, audit bundle, synthetic benchmark factory, the CTV reward/constraint library, a clean-room P-Bench scorer and pinned P-Bench harness (coverage ceiling 97.9%), nine model-based tools (OLS/robust/cluster, Wald/F, logistic, probit, 2SLS, log-rank, Cox, mixed, Tobit), a local-LLM planner via [Magnitude](docs/LOCAL_LLM_VALIDATION.md), and a measured CPU ablation of the training signal are implemented and tested. **The 1.5B LLM planner has not been trained** (GPU milestones: NOT RUN). Today the planner is a deterministic rule system. See [STATUS.md](STATUS.md), [docs/AUDIT.md](docs/AUDIT.md) and [docs/limitations.md](docs/limitations.md).
+> **Status — v0.4.1 (CPU release).** Executor, two-gate verifier with a locked analysis protocol, rule-based planner, CLI, local API, audit bundle, synthetic benchmark factory, the CTV reward/constraint library, a clean-room P-Bench scorer and pinned P-Bench harness (coverage ceiling 97.9%), nine model-based tools (OLS/robust/cluster, Wald/F, logistic, probit, 2SLS, log-rank, Cox, mixed, Tobit), a local-LLM planner via [Magnitude](docs/LOCAL_LLM_VALIDATION.md), and a measured CPU ablation of the training signal are implemented and tested. **The 1.5B LLM planner has not been trained** (SFT and GRPO: NOT RUN). The untrained baseline (B1) is measured on the dev split: 0/92 runnable plans with prompt v2, 1/88 valid methods with prompt v3 ([docs/LLM_B1_BASELINE.md](docs/LLM_B1_BASELINE.md)). Today the planner is a deterministic rule system. See [STATUS.md](STATUS.md), [docs/AUDIT.md](docs/AUDIT.md) and [docs/limitations.md](docs/limitations.md).
 
 ## Learn how it works: nanostat (no install needed)
 
@@ -159,7 +159,7 @@ R-CTV − R-F (paired bootstrap, Holm; v0.4.1 reward): validity **+0.064 [+0.050
 
 **B0 on NanoStat-Bench** is circular by construction (keys and rule planner share the registry): 455/455 valid on the locked test, 0 invalid, 88/88 twin pairs, 50/50 abstentions — a consistency check, not evidence of statistical skill.
 
-No LLM arm and no P-Bench evaluation has been run. No comparison with Fisher-R1 is claimed; their published values are recorded in [docs/FISHER_R1_BASELINE.md](docs/FISHER_R1_BASELINE.md).
+No trained LLM arm and no P-Bench evaluation has been run (only the untrained B1 baseline on the dev split, docs/LLM_B1_BASELINE.md). No comparison with Fisher-R1 is claimed; their published values are recorded in [docs/FISHER_R1_BASELINE.md](docs/FISHER_R1_BASELINE.md).
 
 ## Development
 

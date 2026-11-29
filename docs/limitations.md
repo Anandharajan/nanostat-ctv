@@ -10,12 +10,13 @@ Read this before using NanoStat-CTV for anything that matters.
 | Policy registry (17 cells, estimand-keyed, M0/M1 methods) | Built; **every cell is `reviewed_by: PENDING`**. No statistician has reviewed the admissible/invalid sets. Pilot use only. |
 | Task factory, reference solver, discordance, twins (7 edit types; clustering twin missing), group-exclusive splits, key store | Built and tested |
 | CTV reward, Fisher-style comparator reward, scenario validity constraint, twin-joint advantage, sampler, SFT data builder | Built and unit-tested; used only in the **CPU proxy-policy ablation**, never to train an LLM |
-| LLM planner (Qwen2.5-Coder-1.5B + LoRA), SFT, CTV-GRPO, arms B1/S0/R-* | **NOT RUN** (milestones M2–M5 need a GPU) |
+| LLM planner (Qwen2.5-Coder-1.5B + LoRA), SFT, CTV-GRPO, arms S0/R-* | **NOT RUN.** SFT code and `notebooks/04_sft_colab.ipynb` are ready; Kaggle attempts so far failed on environment issues, now fixed (see STATUS.md) |
+| Arm B1 (untrained Qwen2.5-Coder-1.5B, dev split) | **Measured** on a Colab T4: prompt v2 0/92 runnable; prompt v3 16/92 schema-valid, 1/88 valid methods (docs/LLM_B1_BASELINE.md) |
 | M4 methods (OLS/HC/cluster, Wald/F, logistic, probit, 2SLS, log-rank, Cox, mixed, Tobit) | Built and reference-tested; **R parity NOT RUN**; whether a *specification* (covariates, SE type, clustering) is right is not judged by the registry |
 | Clustering twins | **Not implemented** |
 | P-Bench scorer | Built and fixture-tested (clean-room) |
 | P-Bench download, preflight, coverage ceiling | Done (pinned revision, approved 2026-11-27); B0 run: 0/425 (clarifies) |
-| P-Bench / NanoStat-Bench with an LLM planner (Magnitude) | Harness built and mock-tested; **NOT RUN** (Magnitude not installed) |
+| P-Bench / NanoStat-Bench test split / null calibration with an LLM planner | **NOT RUN.** Magnitude 0.3.7 is installed but cannot serve qwen2/qwen3 models (docs/LOCAL_LLM_VALIDATION.md); the dev-split B1 runs used vLLM on Colab |
 | Python–R parity | Templates exist for 3 methods; **NOT RUN** on the development machine (no `Rscript`) |
 | Second-machine reproduction of the audit bundle | Tested in a fresh, isolated Python process on the same machine only |
 
