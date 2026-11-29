@@ -2,7 +2,7 @@
 
 **You measured the same people twice. Would your AI assistant choose a test that accounts for that?**
 
-**[Try the browser demo](https://anandharajan.github.io/nanostat-ctv/)** · **[Replay the example locally](#replay-the-example)** · **[Try your own question](#try-your-own-question)**
+**[Try the browser demo](https://anandharajan.github.io/nanostat-ctv/)** · **[Replay the example locally](#replay-the-example)** · **[Try your own question](#try-your-own-question)** · **[What works today](#project-status)**
 
 NanoStat-CTV turns a research question and a CSV into a typed analysis plan, checks the plan against your study design, runs it with deterministic statistical code, and records the protocol, method and result for this run so a colleague can inspect and replay it.
 
@@ -164,11 +164,37 @@ A nanoGPT-style teaching track: one file ([`edu/nanostat.py`](edu/nanostat.py)) 
 
 ## Project status
 
-Comparing larger models on analysis choice: the protocol and a frozen 60-case set are ready, no model has been run ([docs/FRONTIER_EVAL_PROTOCOL.md](docs/FRONTIER_EVAL_PROTOCOL.md)).
+Version 0.4.1, updated 29 November 2026. Full log: [STATUS.md](STATUS.md).
 
-> **Status — v0.4.1 (CPU release).** Executor, two-gate verifier with a locked analysis protocol, rule-based planner, CLI, local API, audit bundle, synthetic benchmark factory, the CTV reward/constraint library, a clean-room P-Bench scorer and pinned P-Bench harness (coverage ceiling 97.9%), nine model-based tools (OLS/robust/cluster, Wald/F, logistic, probit, 2SLS, log-rank, Cox, mixed, Tobit), a local-LLM planner via [Magnitude](docs/LOCAL_LLM_VALIDATION.md), and a measured CPU ablation of the training signal are implemented and tested. **The 1.5B LLM planner has not been trained** (SFT and GRPO: NOT RUN). The untrained baseline (B1) is measured on the dev split: 0/92 runnable plans with prompt v2, 1/88 valid methods with prompt v3 ([docs/LLM_B1_BASELINE.md](docs/LLM_B1_BASELINE.md)). Today the planner is a deterministic rule system. See [STATUS.md](STATUS.md), [docs/AUDIT.md](docs/AUDIT.md) and [docs/limitations.md](docs/limitations.md).
+### Where to start
 
-## What it supports (v0.2)
+| I want to… | Go to | Time |
+|---|---|---|
+| See why the choice of test matters | [Browser demo](https://anandharajan.github.io/nanostat-ctv/) | 2 min, no install |
+| Run NanoStat on a real-looking study | [Replay the example](#replay-the-example) | 2 min, Python |
+| Use it on my own data | [Try your own question](#try-your-own-question) | 10 min |
+| Learn how AI agents are trained with verifiable rewards | [9 lessons](edu/README.md) or [Colab](https://colab.research.google.com/github/Anandharajan/nanostat-ctv/blob/main/edu/nanostat_colab.ipynb) | 1–3 h |
+| Check the research results | [Reward experiment](docs/ABLATION_RESULTS.md) · [LLM baseline](docs/LLM_B1_BASELINE.md) · [Limitations](docs/limitations.md) | reading |
+| Contribute a study design an AI should ask about | [Submit a case](https://github.com/Anandharajan/nanostat-ctv/issues/new?template=study_case.yml) | 5 min |
+
+### What works, what is measured, what is not done
+
+| Part | Status | What that means |
+|---|---|---|
+| Statistical engine | **Works** | The methods [listed below](#what-it-supports) (t-tests to Cox and mixed models), each checked against an independent textbook implementation. Locked analysis protocol, plan checks before anything runs, replayable audit bundles. 325 automated tests pass on Linux and Windows. |
+| Planner you can use today | **Works (rule-based)** | Deterministic rules choose the method from your study file and data. It asks when a fact such as the subject ID is missing. |
+| Method registry (which tests fit which designs) | **Awaiting expert review** | Written from common practice and null simulations; no statistician has signed it off yet. |
+| Browser demo and course | **Works** | Interactive browser demo, 9 lessons in one Python file, Colab notebook. |
+| Reward experiment (small stand-in learner, CPU) | **Measured** | At equal compute, the CTV reward beat a p-value-matching reward on choosing a defensible method (+0.064) and on consistency across near-identical tasks (+0.091). A reward-hacking bug was found, fixed and disclosed. |
+| Untrained 1.5B language model as planner | **Measured** | 1 of 88 dev tasks ended with a valid executed method (prompt v3). Prompting alone is not enough. |
+| Fine-tuning that model (SFT) | **In progress** | Code and notebook ready; runs failed on cloud-environment issues, each fixed; no completed result yet. |
+| Reinforcement learning with the language model | **Not started** | Waits for fine-tuning. |
+| Comparing larger models on analysis choice | **Prepared, not run** | [Protocol](docs/FRONTIER_EVAL_PROTOCOL.md) and a frozen 60-case set ready; needs a statistician review of the expected answers first. |
+| P-Bench (external benchmark) scores | **Not run** | Scorer and harness ready (tools cover 97.9% of its tasks); no language-model run yet, so no leaderboard result. |
+
+**In short:** use NanoStat today as a second opinion with an audit trail, for the designs listed below, with the rule-based planner. The research claims are limited to a small stand-in learner and one untrained small model.
+
+## What it supports
 
 | Design | Methods (whitelisted) |
 |---|---|
@@ -244,7 +270,7 @@ No trained LLM arm and no P-Bench evaluation has been run (only the untrained B1
 
 ```bash
 pip install -e ".[dev]"
-pytest            # 197 tests, ~35 s
+pytest            # 325 tests, about 1 min
 ruff check . && mypy
 ```
 

@@ -150,6 +150,21 @@
       <a href="https://github.com/Anandharajan/nanostat-ctv/blob/main/docs/LLM_B1_BASELINE.md">Model baseline</a></p>
   </section>
 
+  <section id="progress">
+    <h2>Where the project stands (v0.4.1, November 2026)</h2>
+    <div class="scope">
+      <div class="yes"><b>Works today</b><br>Statistical engine with locked protocol, plan checks and replayable audit bundles; rule-based planner;
+        this demo and 9 lessons. <i>325 automated tests pass on Linux and Windows.</i></div>
+      <div><b>Measured</b><br>On a small stand-in learner, the design-aware reward beat p-value matching (+0.064 in choosing a defensible method,
+        +0.091 consistency). An untrained 1.5B model chose a valid method on 1 of 88 tasks. <i>Prompting alone is not enough.</i></div>
+      <div><b>Not done yet</b><br>Fine-tuning the 1.5B model (in progress), reinforcement learning with it, the larger-model comparison and
+        P-Bench scores (not run). <i>The method registry awaits a statistician's review.</i></div>
+    </div>
+    <p class="note"><a href="https://github.com/Anandharajan/nanostat-ctv#project-status">Full status table</a> ·
+      <a href="https://github.com/Anandharajan/nanostat-ctv#replay-the-example">Run the example</a> ·
+      <a href="https://github.com/Anandharajan/nanostat-ctv/issues/new?template=study_case.yml">Submit a study case</a></p>
+  </section>
+
   <h2 class="divider">For builders: how AI agents learn which test to pick</h2>
   <p class="lede">Today's AI agents are trained with <b>verifiable rewards</b>. Here the problem is small enough to see every number: a tiny
     agent picks a statistical test, code runs it, and the reward decides what it learns. Short on time? Jump to
