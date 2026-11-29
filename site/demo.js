@@ -173,7 +173,7 @@ function bars(el, items, line) { // items: [{label, value, cls}] values in [0,1]
   el.innerHTML = items.map((i) => `<div class="bar-row"><span class="bar-label">${i.label}</span><span class="bar-track">
     <span class="bar ${i.cls || ""}" style="width:${(100 * i.value / max).toFixed(1)}%"></span>
     ${line != null ? `<span class="bar-line" style="left:${(100 * line / max).toFixed(1)}%"></span>` : ""}</span>
-    <span class="bar-val">${(100 * i.value).toFixed(1)}%</span></div>`).join("");
+    <span class="bar-val">${i.text || (100 * i.value).toFixed(1) + "%"}</span></div>`).join("");
 }
 
 // Panel 1: when do tests lie?
@@ -183,8 +183,11 @@ function runNull() {
     for (const m of METHODS) { const p = execute(t, DESIGN_OF[m], m, "two-sided"); if (p != null) { runs[m] = (runs[m] || 0) + 1; hits[m] = (hits[m] || 0) + (p < 0.05); } } }
   const [A, B] = RULES[world];
   bars($("null-out"), Object.keys(runs).map((m) => ({ label: m + (A.includes(m) ? " ✓" : m in B ? " ✗" : ""), value: hits[m] / runs[m],
-    cls: A.includes(m) ? "ok" : m in B ? "bad" : "" })), 0.05);
-  $("null-note").textContent = `500 datasets with NO real effect. A trustworthy test rejects about 5% of the time (the line). ✓ = admissible here, ✗ = invalid here.`;
+    text: `${hits[m]}/${runs[m]}`, cls: A.includes(m) ? "ok" : m in B ? "bad" : "" })), 0.05);
+  const worst = Object.keys(runs).reduce((a, b) => (hits[a] / runs[a] >= hits[b] / runs[b] ? a : b));
+  $("null-note").textContent = `500 simulated studies with NO real effect. Each bar counts the "discoveries" a test reported. ` +
+    `A well-calibrated test flags about 25 of 500 (roughly 15 to 35 by chance; the line marks 5%). ` +
+    `Here ${worst} flagged ${hits[worst]}. ✓ = a defensible test for this data, ✗ = an invalid one.`;
 }
 
 // Panel 2: reward playground
@@ -274,7 +277,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const opts = WORLDS.map((w) => `<option>${w}</option>`).join("");
   $("null-world").innerHTML = opts; $("rw-world").innerHTML = opts;
   $("null-world").value = "two_group/unequal_var"; $("rw-world").value = "two_group/outliers";
-  $("null-go").onclick = runNull; $("rw-go").onclick = runRewards; $("tr-go").onclick = runTrain; $("ch-go").onclick = runCheat;
+  $("null-go").onclick = runNull;
+  $("hero-go").onclick = () => { runNull(); $("simulate").scrollIntoView({ behavior: "smooth", block: "start" }); };
+  for (const b of document.querySelectorAll("#bp-choices button")) b.onclick = () => {
+    const ok = b.dataset.col === "patient_id";
+    $("bp-verdict").innerHTML = ok
+      ? "<b>Right.</b> <code>patient_id</code> links each person's two readings, so the analysis must be paired."
+      : `<b>Not quite.</b> <code>${b.dataset.col}</code> doesn't link readings to a person; <code>patient_id</code> does, so the analysis must be paired.`;
+    $("bp-reveal").hidden = false;
+  }; $("rw-go").onclick = runRewards; $("tr-go").onclick = runTrain; $("ch-go").onclick = runCheat;
   runNull(); runRewards();
 });
 // exported for tests / curious readers in the console

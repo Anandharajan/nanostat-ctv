@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>nanostat — learn agent RL with verifiable rewards</title>
-<meta name="description" content="A tiny, hands-on demo: when statistical tests lie, why reward design matters, and how RL with verifiable rewards trains a small agent. Runs in your browser.">
+<title>Would you trust an AI-generated p-value? · nanostat</title>
+<meta name="description" content="Run 500 simulated studies where the true effect is zero and see how often the chosen test reports a discovery. Then watch a tiny AI agent learn to cheat its reward. Runs in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anandharajan.github.io/nanostat-ctv/">
+<meta property="og:title" content="Would you trust an AI-generated p-value?">
+<meta property="og:description" content="0% invalid methods, 6–30% broken plans: a reward bug a tiny agent learned to exploit. Run the simulations in your browser.">
+<meta property="og:image" content="https://anandharajan.github.io/nanostat-ctv/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root { --bg:#fbfbfa; --fg:#1d1d1b; --muted:#6b6b66; --card:#ffffff; --line:#e4e3de; --grid:#ecebe6;
           --c1:#2a6fdb; --c2:#d9822b; --ok:#2e8b57; --bad:#c0392b; --hl:#fff4e0; }
@@ -50,29 +58,100 @@
   .takeaways { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 8px; font-size: .95rem; }
   .takeaways ol { margin: 6px 0 10px; padding-left: 20px; } .takeaways li { margin: 4px 0; }
   section.feature { border-color: var(--c2); }
-  @media (max-width: 680px) { .duo { grid-template-columns: 1fr; } }
-  @media (max-width: 560px) { .bar-row { grid-template-columns: 110px 1fr 52px; } }
+  .hero { padding: 8px 0 4px; }
+  .hero h1 { font-size: 2.1rem; line-height: 1.2; margin-bottom: .5rem; }
+  .hero p { font-size: 1.08rem; max-width: 46rem; margin: 0 0 14px; }
+  .hero button { font-size: 1.05rem; padding: 10px 18px; }
+  .kicker { color: var(--muted); font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 6px; }
+  .callout { border-left: 3px solid var(--c1); padding: 6px 12px; margin: 12px 0 0; font-size: .95rem; }
+  .choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .choices button { background: var(--bg); color: var(--fg); border: 1px solid var(--line); font-family: ui-monospace, monospace; }
+  .choices button:hover { border-color: var(--c1); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0; }
+  .stat { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .stat b { display: block; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+  .stat small { color: var(--muted); }
+  .bignums { display: flex; flex-wrap: wrap; gap: 18px; margin: 4px 0 10px; }
+  .bignums div { font-size: .9rem; color: var(--muted); }
+  .bignums b { display: block; font-size: 1.7rem; color: var(--fg); }
+  .scope { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .scope div { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .93rem; }
+  .scope div.yes { border-color: var(--ok); }
+  .divider { margin: 34px 0 6px; }
+  @media (max-width: 680px) { .duo, .stats, .scope { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .bar-row { grid-template-columns: 104px 1fr 62px; } }
 </style>
 </head>
 <body>
 <main>
-  <h1>nanostat</h1>
-  <p class="lede">Learn how today's AI agents are trained with <b>verifiable rewards</b> — on a problem small enough to see every number.
-    A tiny agent must pick a statistical test. Code runs the test. Rewards decide what it learns. Everything below runs in your browser.
-    Short on time? Jump to <a href="#cheat">panel 4: watch an agent learn to cheat</a>.</p>
+  <div class="hero">
+    <p class="kicker">nanostat · runs in your browser</p>
+    <h1>Would you trust an AI-generated p-value?</h1>
+    <p>Run 500 simulated studies where the true effect is zero. See how often the chosen test reports a discovery.</p>
+    <button id="hero-go">Run 500 studies</button>
+  </div>
 
-  <section>
+  <section id="simulate">
     <h2>1 · When do statistical tests lie?</h2>
-    <p class="sub">Simulate 500 datasets where nothing is going on. A trustworthy test should cry "significant!" only about 5% of the time.</p>
+    <p class="sub">Because you know how these data were generated, you can count false alarms. At a 5% threshold, a well-calibrated test
+      flags roughly 25 of 500 studies, give or take by chance. Change the world to see the count move with the method.</p>
     <div class="controls">
       <label>world <select id="null-world"></select></label>
       <label>seed <input id="null-seed" type="number" value="1"></label>
-      <button id="null-go">Simulate</button>
+      <button id="null-go">Run 500 studies</button>
     </div>
     <div id="null-out"></div>
     <p class="note" id="null-note"></p>
     <p class="note">Try <code>two_group/unequal_var</code> (Student's t lies) and <code>correlation/outliers</code> (Pearson lies badly).</p>
+    <p class="callout"><b>Suppose an AI reports p = 0.03.</b> Under the null hypothesis and the assumptions of the chosen test, a result at
+      least this extreme would occur about 3% of the time. To interpret that number you still need to know why the test fits the study,
+      how large the effect was, and how many analyses were tried. The simulator shows what happens when a test's assumptions break.</p>
   </section>
+
+  <section id="paired">
+    <h2>A real decision: whose readings belong together?</h2>
+    <p class="sub">The repository's example study: <b>60 systolic blood-pressure readings from 30 people</b>, each measured at baseline and
+      at week 8. Question: <i>did blood pressure decrease?</i> The file has three columns.</p>
+    <p><b>Which column tells you whose readings belong together?</b></p>
+    <div class="choices" id="bp-choices">
+      <button data-col="patient_id">patient_id</button><button data-col="visit">visit</button><button data-col="sbp">sbp</button>
+    </div>
+    <p class="verdict" id="bp-verdict" aria-live="polite">Pick a column.</p>
+    <div id="bp-reveal" hidden>
+      <div class="stats">
+        <div class="stat"><b>−6.8 mmHg</b><small>mean change, week 8 minus baseline (30 people)</small></div>
+        <div class="stat"><b>p = 1.9 × 10⁻⁶</b><small>paired t-test, the method NanoStat runs</small></div>
+        <div class="stat"><b>p = 0.014</b><small>same data, pairing ignored (Welch t-test)</small></div>
+      </div>
+      <p class="note">Same numbers, about 7,000 times weaker evidence when the pairing is ignored, because people differ from each other
+        (sd 9.7 mmHg) more than they change (sd 6.5 mmHg). With a smaller effect, ignoring the pairing can erase a real finding.
+        Computed with <code>nanostat analyze</code> on <code>examples/bp_paired.csv</code>, which you can
+        <a href="https://github.com/Anandharajan/nanostat-ctv#quickstart-2-minutes-cpu-only">replay in two minutes</a> and export as an audit bundle.</p>
+    </div>
+  </section>
+
+  <section id="scope">
+    <h2>Why this matters for AI-assisted research</h2>
+    <p class="sub">A capable model can write code that runs, calculate the statistic correctly and explain it fluently, while treating
+      repeated measurements of the same person as independent. The error happens when the analysis is chosen. More decimal places, or a
+      second run of the same code, reproduce it.</p>
+    <div class="scope">
+      <div><b>Plagiarism</b><br>Whose words or ideas were used, and were they credited? <i>Not checked by NanoStat.</i></div>
+      <div><b>Hallucination</b><br>Does the citation, observation or number exist? <i>NanoStat shows where each reported number came from; it does not check citations or data quality.</i></div>
+      <div class="yes"><b>Research validity</b><br>Do the data and the executed analysis support the conclusion? <i>NanoStat makes "why this test, on these data?" inspectable: a locked protocol, a checked plan, a replayable result.</i></div>
+    </div>
+    <p class="note">Scope, honestly: the experiments on this page use tiny simulated agents, and the repository reports a small-model
+      baseline (an untrained 1.5B planner: 16 of 92 schema-valid plans, 1 of 88 valid methods). How often frontier models make these
+      choice errors has not been measured here; it is an open experiment. The admissible-method registry still awaits a statistician's review.
+      <a href="https://github.com/Anandharajan/nanostat-ctv/blob/main/docs/limitations.md">Limitations</a> ·
+      <a href="https://github.com/Anandharajan/nanostat-ctv/blob/main/docs/AUDIT.md">Audit</a> ·
+      <a href="https://github.com/Anandharajan/nanostat-ctv/blob/main/docs/LLM_B1_BASELINE.md">Model baseline</a></p>
+  </section>
+
+  <h2 class="divider">For builders: how AI agents learn which test to pick</h2>
+  <p class="lede">Today's AI agents are trained with <b>verifiable rewards</b>. Here the problem is small enough to see every number: a tiny
+    agent picks a statistical test, code runs it, and the reward decides what it learns. Short on time? Jump to
+    <a href="#cheat">panel 4: watch an agent learn to cheat</a>.</p>
 
   <section>
     <h2>2 · Two ways to reward an agent</h2>
@@ -108,6 +187,8 @@
 
   <section class="feature" id="cheat">
     <h2>4 · Watch an agent learn to cheat</h2>
+    <div class="bignums"><div><b>0%</b>invalid methods</div><div><b>6–30%</b>broken plans</div>
+      <div>agent B, when a broken plan scores 0.0 or −0.1 · tiny simulated agents · seeds 1–5 · 150 training steps</div></div>
     <p class="sub">Two identical agents train on the same tasks, with the same CTV reward and the same compute. Each plans in two steps,
       design first and then method, and starts with the textbook habit. The <b>only</b> difference is the score for a plan that cannot run.
       Agent A gets −0.5, below an honest mistake (−0.2). For agent B, you choose.</p>
