@@ -4,7 +4,6 @@
 - README "Project status" replaced by two plain tables: "Where to start" (by goal, with time needed) and "What works, what is measured, what is not done" (works / measured / in progress / not started / not run, each with links). Top-of-README link "What works today". Heading "What it supports (v0.2)" renamed (content unchanged); stale "197 tests" in Development corrected.
 - Site: new "Where the project stands" section (works today / measured / not done yet) before the builders panels.
 - `pytest` 325 passed. Kaggle SFT v4 result still unknown (not checked); frontier comparison NOT RUN.
-- IP gate (CLAUDE.md v3.1): maintainer decided not to file a provisional patent (2026-11-29). Public release v0.4.1 tagged on that basis.
 
 ## 2026-11-29: researcher-facing release work (review of 969fe88)
 - **Claims corrected.** Site: the paired example now says the estimated decrease (6.8 mmHg) is the same in both analyses and only the uncertainty (SE 1.2 vs 3.0) and therefore the p-value change; both tests are labelled one-sided (decrease). README: the tagline no longer says the audit trail shows it "did not fish for significance"; it records this run's protocol, method and result for replay. (`SPEC.md` §1 still carries the original positioning line; maintainer decision.)
