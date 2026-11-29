@@ -79,14 +79,15 @@ def build(data_dir: Path, out: Path, private_keys: Path) -> dict:
     for kind, t in chosen:
         src = data_dir / t.data_ref
         dst = Path("data") / src.name
-        shutil.copyfile(src, out / dst)
+        # LF line endings everywhere (bytes, not text mode): the published hashes must not depend on the OS
+        (out / dst).write_bytes(src.read_bytes().replace(b"\r\n", b"\n"))
         t2 = t.model_copy(update={"data_ref": dst.as_posix()})
         lines.append(t2.model_dump_json())
         key_lines.append(keys[t.task_id].model_dump_json())
         index.append({"task_id": t.task_id, "kind": kind})
-    (out / "tasks.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    (out / "index.json").write_text(json.dumps(index, indent=1), encoding="utf-8")
-    private_keys.write_text("\n".join(key_lines) + "\n", encoding="utf-8")
+    (out / "tasks.jsonl").write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
+    (out / "index.json").write_bytes(json.dumps(index, indent=1).encode("utf-8"))
+    private_keys.write_bytes(("\n".join(key_lines) + "\n").encode("utf-8"))
     manifest = {
         "source": "pilot factory, seed 20261126, LOCKED TEST split",
         "counts": {k: sum(1 for i in index if i["kind"] == k) for k in PLAN},
@@ -95,7 +96,7 @@ def build(data_dir: Path, out: Path, private_keys: Path) -> dict:
         "keys_sha256_commitment": _sha(private_keys),
         "keys_review": "PENDING statistician review",
     }
-    (out / "MANIFEST.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
+    (out / "MANIFEST.json").write_bytes(json.dumps(manifest, indent=1).encode("utf-8"))
     return manifest
 
 

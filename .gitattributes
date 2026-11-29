@@ -1,3 +1,6 @@
 * text=auto eol=lf
 *.csv text eol=lf
 *.zip binary
+
+# frozen evaluation set: bytes must match MANIFEST.json hashes on every platform
+benchmark/frontier_v1/** -text
