@@ -12,6 +12,7 @@ build/
 keys/*
 !keys/.gitkeep
 data/
+!benchmark/frontier_v1/data/
 nanostat_runs/
 results/*
 !results/.gitkeep
