@@ -472,7 +472,7 @@ nanostat-ctv/
 | **M5** Pilot ablations (week 5–8) | R-F, R-A, R-AD, R-ADT, R-CTV × 3 seeds × 300 updates | dev metrics with bootstrap CIs; freeze config and adapter hash |
 | **M6** Advanced methods (parallel to M4–M5) | P-Bench preflight, 17-category mapping, M4 plugins with R parity | mapping sums to 425; plugin fixtures pass |
 | **M7** Frozen evaluation (week 8–10) | locked test, twins, agent null calibration, full P-Bench 425×3, StatQA | complete result tables, raw traces, cost report |
-| **M8** Release + pilot (week 10–14) | disclosure gate (§16), HF model + traces, GitHub public, arXiv, researcher pilot | gate checklist signed; release tag; pilot metrics |
+| **M8** Release + pilot (week 10–14) | release plan (§16), HF model + traces, GitHub public, arXiv, researcher pilot | release checklist done; release tag; pilot metrics |
 
 Fallbacks: if M4 cannot fit on a T4, run an offline-preference (DPO on CTV-ranked pairs) arm and label it **not GRPO**; keep the CTV reward/sampling/twin contributions and report the blocker.
 
@@ -488,16 +488,15 @@ Nothing else without maintainer approval.
 
 ---
 
-## 16. Release, leaderboard and disclosure plan
+## 16. Release and leaderboard plan
 
 | Step | Action | Rule |
 |---|---|---|
-| 1 | Private repo, private results | default until gate passes |
-| 2 | **IP check** | if a patent filing is planned, file the provisional before *any* public step below; HF uploads, public GitHub, leaderboard entries and arXiv all count as disclosure |
-| 3 | Contact Fisher-R1 / P-Bench authors privately | ask to confirm scorer fixtures and whether P-Bench will be registered as an HF benchmark |
-| 4 | Independent rerun | non-author reruns the frozen adapter + evaluator; signed note in `release/` |
-| 5 | Public release | GitHub (Apache-2.0), HF model with `.eval_results/` (self-reported unless verified), HF dataset for NanoStat twins/null-cal, arXiv preprint, Zenodo DOI |
-| 6 | Venues | workshop (AI-for-science / agents) for feedback → TMLR or MLST (method), JOSS or SoftwareX (library) |
+| 1 | Private repo, private results | default until release |
+| 2 | Contact Fisher-R1 / P-Bench authors privately | ask to confirm scorer fixtures and whether P-Bench will be registered as an HF benchmark |
+| 3 | Independent rerun | non-author reruns the frozen adapter + evaluator; signed note in `release/` |
+| 4 | Public release | GitHub (Apache-2.0), HF model with `.eval_results/` (self-reported unless verified), HF dataset for NanoStat twins/null-cal, arXiv preprint, Zenodo DOI |
+| 5 | Venues | workshop (AI-for-science / agents) for feedback → TMLR or MLST (method), JOSS or SoftwareX (library) |
 
 **Claim wording template:** "Under the Fisher-R1 P-Bench protocol (425 tasks × 3 trials, released traces), NanoStat-CTV-1.5B achieves X% Strict pass@1 [CI] and an agent-level false-positive rate of Y% [CI]; Fisher-R1-7B published values are shown for reference and were not re-run." Never "ranked #1" without a real listing.
 

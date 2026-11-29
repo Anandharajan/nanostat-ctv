@@ -22,4 +22,3 @@ Permanent policy (v3.1)
 - Commits/PRs are authored by Anandharajan only; never add Claude as co-author or contributor.
 - Fisher-R1 code has no licence: read only, implement clean-room.
 - Any download, upload, email, submission or publication requires explicit maintainer approval.
-- Before any public release, confirm the IP gate (provisional patent filed or decision not to file).

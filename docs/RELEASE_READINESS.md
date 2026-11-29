@@ -52,7 +52,6 @@ Status words: **PASS** · **FAIL** · **BLOCKED** (needs a person or resource) �
 | Scorer confirmation by P-Bench authors | **NOT RUN** | Fixture sheet ready (`benchmark/pbench/score.py::FIXTURE_SHEET`); email not sent |
 | Independent re-run by a non-author | **NOT RUN** | — |
 | R parity for model tools | **NOT RUN** | No `Rscript` on the development machine |
-| IP gate before arXiv / leaderboard | **BLOCKED** | Maintainer decision. The code and CPU ablation are already public on GitHub (public disclosure has occurred for those) |
 
 ## 5. Shortest paths
 
@@ -62,6 +61,6 @@ Status words: **PASS** · **FAIL** · **BLOCKED** (needs a person or resource) �
 1. Magnitude: B1 (Qwen2.5-Coder-1.5B, 7B) on NanoStat dev, then a P-Bench pilot (≤ 50 tasks, disclosed). This measures where the base model starts.
 2. Kaggle/Colab: SFT on the full factory (now including regression/survival families with spec-level keys), then GRPO R-F vs R-CTV at a **matched token budget**, 3 seeds.
 3. Freeze, run P-Bench 425 × 3 through Magnitude, release traces and cost columns.
-4. Independent re-run → arXiv (after the IP gate) → email the P-Bench authors (scorer fixtures) → BenchmarkList Feedback link with the evidence pack. A listing would read "Self-reported" and is at their discretion.
+4. Independent re-run → arXiv → email the P-Bench authors (scorer fixtures) → BenchmarkList Feedback link with the evidence pack. A listing would read "Self-reported" and is at their discretion.
 
 **Entry bar (published values, not re-run):** the lowest listed Hard Strict pass@1 is 18.2 (GPT-OSS-120B); the top is 33.0 (Fisher-R1-14B). There is no basis yet to predict where a 1.5B NanoStat model would land. The first B1 run will tell.

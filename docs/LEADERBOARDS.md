@@ -9,5 +9,3 @@
 | HF Community Evals | Benchmarks self-register via `eval.yaml` (beta allow-list); results self-reported unless verified | NanoStat-Bench (twins, null calibration) can be registered as our own benchmark; that is not evidence of rank. |
 | Fisher-R1 repository | No licence file; has evaluation code; 7B and 14B weights released; training data not released | Read only. Clean-room scorer (done: `benchmark/pbench/score.py`). Fisher-R1-7B can be re-run on our harness. |
 | Kaggle / Codabench | Kaggle: compute and public notebooks, not a ranking for a local LoRA agent. Codabench needs an independent organiser. | Use Kaggle GPUs; Codabench only with a non-author custodian. |
-
-**Every public step (arXiv, public HF, leaderboard entries) is disclosure. Confirm the IP gate first.**

@@ -95,7 +95,7 @@ P0 correctness fixes (protocol lock, estimand-keyed sets, two-gate verifier, inv
 - GPU training (SFT, GRPO): NOT RUN (no CUDA here). R-ADT / R-CTV twin-joint trainer for the LLM: MISSING (CPU version exists).
 - Statistician sign-off: BLOCKED. All 20 policy cells `reviewed_by: PENDING`.
 - R parity for M4 tools: NOT RUN (no Rscript). Clustering twin: MISSING.
-- Push of v0.2.0 / v0.3.0 to GitHub: awaiting the maintainer's decision (IP gate).
+- Push of v0.2.0 / v0.3.0 to GitHub: awaiting the maintainer's decision.
 
 ## Next action
 1. Maintainer: install Magnitude, `magnitude models pull` Qwen2.5-Coder-1.5B-Instruct (and 7B if hardware allows), `magnitude serve`, then tell me the model ids.
